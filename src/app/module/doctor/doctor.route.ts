@@ -27,7 +27,7 @@ router.patch("/update-my-profile", auth(Role.DOCTOR), validateRequest(DoctorVali
 // Public doctor list
 router.get("/public-doctors", DoctorController.getAllDoctorsListPublic);
 
-
+// Public single doctor profile
 router.get("/public-doctors/:doctorId", DoctorController.getSingleDoctorPublicProfile);
 
 // Available doctors by today's schedules
