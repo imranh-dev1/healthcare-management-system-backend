@@ -1,180 +1,113 @@
-<!DOCTYPE html>
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doctor Application Approved - Healthcare System</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Application Approved - Healthcare System</title>
 </head>
 
-<body style="
-    margin:0;
-    padding:0;
-    background-color:#f4f7fb;
-    font-family:Arial, Helvetica, sans-serif;
-">
-    <div style="padding:40px 20px;">
-        <div style="
-            max-width:600px;
-            margin:0 auto;
-            background:#ffffff;
-            border-radius:12px;
-            overflow:hidden;
-            box-shadow:0 4px 15px rgba(0,0,0,0.08);
-        ">
+<body style="margin:0;padding:0;background-color:#f4f7fb;font-family:Arial,Helvetica,sans-serif;">
+  <div style="padding:40px 20px;">
+    <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.08);">
 
-```
-        <!-- Header -->
-        <div style="
-            padding:28px 32px;
-            background:#0f766e;
-            text-align:center;
-        ">
-            <h1 style="
-                margin:0;
-                color:#ffffff;
-                font-size:24px;
-                font-weight:700;
-            ">
-                Healthcare System
-            </h1>
+      <!-- Header -->
+      <div style="padding:28px 32px;background:#0f766e;text-align:center;">
+        <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:700;">
+          Healthcare System
+        </h1>
+      </div>
+
+      <!-- Content -->
+      <div style="padding:35px 32px;">
+
+        <h2 style="margin:0 0 16px;color:#1f2937;font-size:22px;font-weight:600;">
+          Doctor Application Approved
+        </h2>
+
+        <p style="margin:0 0 20px;color:#4b5563;font-size:15px;line-height:1.6;">
+          Dear <strong><%= doctorName %></strong>,
+        </p>
+
+        <p style="margin:0 0 20px;color:#4b5563;font-size:15px;line-height:1.6;">
+          Congratulations! Your doctor application has been successfully reviewed and approved by the Healthcare System administration team.
+        </p>
+
+        <!-- Approval Status -->
+        <div style="margin:28px 0;padding:22px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;text-align:center;">
+          <p style="margin:0 0 10px;color:#64748b;font-size:13px;">
+            Application Status
+          </p>
+          <div style="font-size:24px;font-weight:700;color:#15803d;">
+            APPROVED
+          </div>
         </div>
 
-        <!-- Content -->
-        <div style="padding:35px 32px;">
+        <!-- Account Credentials -->
+        <div style="margin:28px 0;padding:22px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
 
-            <h2 style="
-                margin:0 0 16px;
-                color:#1f2937;
-                font-size:22px;
-                font-weight:600;
-            ">
-                Doctor Application Approved
-            </h2>
+          <h3 style="margin:0 0 18px;color:#1f2937;font-size:18px;">
+            Your Login Credentials
+          </h3>
 
-            <p style="
-                margin:0 0 20px;
-                color:#4b5563;
-                font-size:15px;
-                line-height:1.6;
-            ">
-                Dear <strong><%= doctorName %></strong>,
-            </p>
+          <p style="margin:0 0 8px;color:#64748b;font-size:13px;">
+            Registered Email Address
+          </p>
 
-            <p style="
-                margin:0 0 20px;
-                color:#4b5563;
-                font-size:15px;
-                line-height:1.6;
-            ">
-                Congratulations! Your doctor application has been
-                successfully reviewed and approved by the Healthcare System
-                administration team.
-            </p>
+          <div style="margin-bottom:18px;padding:12px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;color:#334155;font-size:14px;word-break:break-all;">
+            <strong><%= doctorEmail %></strong>
+          </div>
 
-            <!-- Approval Status -->
-            <div style="
-                margin:28px 0;
-                padding:22px;
-                background:#f0fdf4;
-                border:1px solid #86efac;
-                border-radius:8px;
-                text-align:center;
-            ">
-                <p style="
-                    margin:0 0 10px;
-                    color:#64748b;
-                    font-size:13px;
-                ">
-                    Application Status
-                </p>
+          <p style="margin:0 0 8px;color:#64748b;font-size:13px;">
+            Temporary Password
+          </p>
 
-                <div style="
-                    font-size:24px;
-                    font-weight:700;
-                    color:#15803d;
-                ">
-                    APPROVED
-                </div>
-            </div>
+          <div style="padding:12px;background:#ffffff;border:1px solid #e2e8f0;border-radius:6px;color:#334155;font-size:14px;">
+            <strong><%= temporaryPassword %></strong>
+          </div>
 
-            <p style="
-                margin:0 0 12px;
-                color:#4b5563;
-                font-size:14px;
-                line-height:1.6;
-            ">
-                Your doctor account is now approved and you can access
-                the available doctor features on the Healthcare System
-                platform.
-            </p>
-
-            <p style="
-                margin:0;
-                color:#4b5563;
-                font-size:14px;
-                line-height:1.6;
-            ">
-                Please use your registered email address and password
-                to log in to your account.
-            </p>
-
-            <!-- Important Notice -->
-            <div style="
-                margin-top:24px;
-                padding:14px 16px;
-                background:#f0fdfa;
-                border-left:4px solid #0f766e;
-                border-radius:4px;
-            ">
-                <p style="
-                    margin:0;
-                    color:#115e59;
-                    font-size:13px;
-                    line-height:1.5;
-                ">
-                    <strong>Welcome to Healthcare System:</strong>
-                    We are pleased to have you join our healthcare
-                    professional network.
-                </p>
-            </div>
-
-            <!-- Closing -->
-            <p style="
-                margin:30px 0 0;
-                color:#6b7280;
-                font-size:14px;
-                line-height:1.6;
-            ">
-                Thank you for joining Healthcare System.<br><br>
-
-                Regards,<br>
-
-                <strong style="color:#374151;">
-                    Healthcare System Team
-                </strong>
-            </p>
-
+          <p style="margin:14px 0 0;color:#b45309;font-size:13px;line-height:1.6;">
+            For security reasons, please change your temporary password immediately after your first login.
+          </p>
         </div>
 
-        <!-- Footer -->
-        <div style="
-            padding:20px 32px;
-            background:#f8fafc;
-            text-align:center;
-        ">
-            <p style="
-                margin:0;
-                color:#94a3b8;
-                font-size:12px;
-            ">
-                © <%= year %> Healthcare System. All rights reserved.
-            </p>
+        <p style="margin:0 0 12px;color:#4b5563;font-size:14px;line-height:1.6;">
+          Your doctor account is now approved. You can log in using the credentials provided above and access the available doctor features.
+        </p>
+
+        <!-- Login Button -->
+        <div style="margin:28px 0;text-align:center;">
+          <a href="<%= loginUrl %>"
+             style="display:inline-block;padding:13px 28px;background:#0f766e;color:#ffffff;text-decoration:none;border-radius:6px;font-size:14px;font-weight:600;">
+            Login to Your Account
+          </a>
         </div>
+
+        <!-- Important Notice -->
+        <div style="margin-top:24px;padding:14px 16px;background:#f0fdfa;border-left:4px solid #0f766e;border-radius:4px;">
+          <p style="margin:0;color:#115e59;font-size:13px;line-height:1.5;">
+            <strong>Welcome to Healthcare System:</strong>
+            We are pleased to have you join our healthcare professional network.
+          </p>
+        </div>
+
+        <!-- Closing -->
+        <p style="margin:30px 0 0;color:#6b7280;font-size:14px;line-height:1.6;">
+          Thank you for joining Healthcare System.<br><br>
+          Regards,<br>
+          <strong style="color:#374151;">Healthcare System Team</strong>
+        </p>
+
+      </div>
+
+      <!-- Footer -->
+      <div style="padding:20px 32px;background:#f8fafc;text-align:center;">
+        <p style="margin:0;color:#94a3b8;font-size:12px;">
+          © <%= year %> Healthcare System. All rights reserved.
+        </p>
+      </div>
 
     </div>
-</div>
-```
-
+  </div>
 </body>
 </html>

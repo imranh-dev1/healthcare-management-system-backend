@@ -14,12 +14,14 @@ import { DoctorWhereInput } from "../../../generated/prisma/models";
 import { AppError } from "../../utils/AppError";
 import httpStatus from "http-status";
 import { addDays, startOfDay } from "date-fns";
+import generateRandomPassword from "../../utils/randomPassword";
 
 
 const applyingAsDoctor = async (payload: IDoctor, resumeFile: Express.Multer.File, additionalFiles: Express.Multer.File[]) => {
     const userAlreadyExist = await prisma.user.findUnique({
         where: {
-            email: payload?.user.email
+            email: payload?.user.email,
+
         }
     })
 
@@ -27,6 +29,27 @@ const applyingAsDoctor = async (payload: IDoctor, resumeFile: Express.Multer.Fil
 
     if (userAlreadyExist) {
         throw new AppError(409, "User already exists with this email.");
+    }
+
+    if (userAlreadyExist) {
+        throw new AppError(409, "User already exists with this email.");
+    }
+
+    const licenseAlreadyExist = await prisma.user.findFirst({
+        where: {
+            doctor: {
+                is: {
+                    licenseNumber: payload?.doctor.licenseNumber,
+                },
+            }
+        },
+    });
+
+    if (licenseAlreadyExist) {
+        throw new AppError(
+            409,
+            "A doctor already exists with this license number."
+        );
     }
 
     const resumeUploadResult = await new Promise<UploadApiResponse>((resolve, reject) => {
@@ -62,18 +85,12 @@ const applyingAsDoctor = async (payload: IDoctor, resumeFile: Express.Multer.Fil
         })
     }))
 
-    const randomPassword = crypto.randomBytes(6).toString("base64url");
-
-    const hashedPassword = await bcrypt.hash(randomPassword, Number(config.bcrypt_salt_rounds));
-
 
     const doctorResult = await prisma.user.create({
         data: {
             name: payload.user.name,
             email: payload.user.email,
-            password: hashedPassword,
             role: Role.DOCTOR,
-
             doctor: {
                 create: {
                     name: payload.user.name,
@@ -120,7 +137,6 @@ const applyingAsDoctor = async (payload: IDoctor, resumeFile: Express.Multer.Fil
         template: "email-verification",
         data: {
             otpValue,
-            password: randomPassword,
         }
     });
 
@@ -210,6 +226,16 @@ const approvedDoctor = async (payload: IApproveDoctor, reviewer: RequestUser) =>
 
     const normalizedVerificationStatus = verificationStatus as DoctorVerificationStatus;
 
+    const isApproved = normalizedVerificationStatus === DoctorVerificationStatus.APPROVED;
+
+    const randomDoctorPassword = isApproved ? generateRandomPassword() : undefined;
+
+    if (config.node_env === "development" && randomDoctorPassword) {
+        console.log(`Generated random password for doctor ${doctor.user.email}: ${randomDoctorPassword}`);
+    }
+
+    const hashedPassword = randomDoctorPassword ? await bcrypt.hash(randomDoctorPassword, Number(config.bcrypt_salt_rounds)) : undefined;
+
     const approvedDoctor = await prisma.doctor.update({
         where: {
             id: payload.doctorId,
@@ -219,6 +245,7 @@ const approvedDoctor = async (payload: IApproveDoctor, reviewer: RequestUser) =>
             rejectionReason: verificationStatus === DoctorVerificationStatus.REJECT ? rejectionReason : null,
             reviewedBy: reviewer.userId,
             reviewdAt: new Date(),
+            ...(hashedPassword ? { user: { update: { password: hashedPassword } } } : {}),
         },
         include: {
             user: {
@@ -228,6 +255,7 @@ const approvedDoctor = async (payload: IApproveDoctor, reviewer: RequestUser) =>
             },
         },
     });
+
 
     await sendEmail({
         to: doctor.email,
@@ -241,10 +269,24 @@ const approvedDoctor = async (payload: IApproveDoctor, reviewer: RequestUser) =>
                 : "doctor-application-rejected",
         data: {
             doctorName: doctor.name,
+
+            ...(isApproved && randomDoctorPassword
+                ? {
+                    doctorEmail: doctor.email,
+                    temporaryPassword: randomDoctorPassword,
+                    loginUrl: process.env.FRONTEND_URL + "/login",
+                }
+                : {}),
+
+            year: new Date().getFullYear(),
+
             rejectionReason:
-                normalizedVerificationStatus === DoctorVerificationStatus.REJECT ? rejectionReason : undefined,
+                normalizedVerificationStatus === DoctorVerificationStatus.REJECT
+                    ? rejectionReason
+                    : undefined,
         },
     });
+
 
     return approvedDoctor;
 };
